@@ -19,19 +19,15 @@
 .starability-result[data-rating="5"]::after {
   width: 150px;
 }
-
 .starability-result[data-rating="4"]::after {
   width: 120px;
 }
-
 .starability-result[data-rating="3"]::after {
   width: 90px;
 }
-
 .starability-result[data-rating="2"]::after {
   width: 60px;
 }
-
 .starability-result[data-rating="1"]::after {
   width: 30px;
 }
@@ -67,28 +63,22 @@
 .starability-slot > input:focus ~ label {
   background-position: 0 0;
 }
-
 .starability-slot > input:checked + label,
 .starability-slot > input:focus + label {
   background-position: 0 -30px;
 }
-
 .starability-slot > input[disabled]:hover + label {
   cursor: default;
 }
-
 .starability-slot > input:not([disabled]):hover ~ label {
   background-position: 0 0;
 }
-
 .starability-slot > input:not([disabled]):hover + label {
   background-position: 0 -30px;
 }
-
 .starability-slot > input:not([disabled]):hover + label::before {
   opacity: 1;
 }
-
 .starability-slot > input:focus + label {
   outline: 1px dotted #999;
 }
@@ -102,7 +92,6 @@
   pointer-events: none;
   opacity: 0;
 }
-
 .starability-slot > .input-no-rate:focus ~ .starability-focus-ring {
   opacity: 1;
 }
@@ -136,22 +125,18 @@
   width: 120px;
   left: -120px;
 }
-
 .starability-slot > label:nth-of-type(4)::before {
   width: 90px;
   left: -90px;
 }
-
 .starability-slot > label:nth-of-type(3)::before {
   width: 60px;
   left: -60px;
 }
-
 .starability-slot > label:nth-of-type(2)::before {
   width: 30px;
   left: -30px;
 }
-
 .starability-slot > label:nth-of-type(1)::before {
   width: 0px;
   left: 0px;
@@ -197,4 +182,20 @@
 .starability-slot > input:focus ~ label {
   -webkit-transition: background-position 0.7s;
   transition: background-position 0.7s;
+}
+
+.show-location-card {
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.show-location-card h5 {
+  font-size: 1.125rem;
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 767px) {
+  .show-location-card {
+    padding: 14px;
+  }
 }

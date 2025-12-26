@@ -1,0 +1,237 @@
+:root {
+  --bg: #ffffff;
+  --text: #222222;
+  --navbar-bg: #ffffff;
+  --footer-bg: #ebebeb;
+  --card-bg: #ffffff;
+  --card-text: #222222;
+  --input-bg: #ffffff;
+  --input-text: #222222;
+  --border-color: #dddddd;
+  --accent: #fe424d;
+  --overlay-color: transparent;
+  --muted: #6c757d;
+}
+
+[data-theme="dark"] {
+  --bg: #212529;
+  --text: #e6eef6;
+  --navbar-bg: #212529;
+  --footer-bg: #1a1d20;
+  --card-bg: #2c3035;
+  --card-text: #e6eef6;
+  --input-bg: #2c3035;
+  --input-text: #ffffff;
+  --border-color: #495057;
+  --accent: #ff6b77;
+  --overlay-color: rgba(0, 0, 0, 0.45);
+  --muted: #9aa6b2;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+  color: var(--text);
+  transition: 0.2s;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+.container {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.navbar {
+  height: 5rem;
+  background-color: var(--navbar-bg) !important;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.3s;
+}
+
+.navbar-brand,
+.nav-link {
+  color: var(--text) !important;
+}
+
+.fa-compass {
+  color: var(--accent);
+  font-size: 2rem;
+}
+
+.listing-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.listing-card {
+  border: none !important;
+  margin-bottom: 2rem;
+  background-color: var(--card-bg) !important;
+  color: var(--card-text) !important;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.listing-card:hover {
+  transform: scale(1.02);
+}
+
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  height: 20rem;
+  object-fit: cover !important;
+  display: block;
+}
+
+.card-body {
+  padding: 0.5rem 0 !important;
+}
+
+.card-text {
+  color: var(--card-text) !important;
+}
+
+.card-text p {
+  font-weight: 400 !important;
+}
+
+.card-img-overlay {
+  background-color: var(--overlay-color);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 1rem;
+}
+
+.show-img {
+  height: 30vh;
+  object-fit: cover;
+}
+
+.show-card {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+}
+
+input.form-control,
+select.form-select,
+textarea.form-control {
+  background-color: var(--input-bg) !important;
+  color: var(--input-text) !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+input.form-control::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.add-btn,
+.edit-btn {
+  background-color: var(--accent) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.f-info {
+  text-align: center;
+  height: 8rem;
+  background-color: var(--footer-bg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+}
+
+.f-info-links,
+.f-info-socials,
+.f-info-brand {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f-info-socials i {
+  margin-right: 1rem;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+.f-info-links a {
+  color: var(--text);
+  margin: 0 0.5rem;
+}
+
+.f-info-links a:hover {
+  text-decoration: underline;
+}
+
+.pagination {
+  position: relative;
+  z-index: 9999;
+  margin-top: 2rem;
+}
+
+.pagination .page-link {
+  pointer-events: auto;
+  background-color: var(--card-bg);
+  color: var(--text);
+  border-color: var(--border-color);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+#map {
+  height: 300px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card-img-overlay {
+  pointer-events: none !important;
+}
+.pagination {
+  position: relative;
+  z-index: 9999;
+}
+.pagination .page-link {
+  pointer-events: auto !important;
+}
+.listing-link {
+  display: block;
+}

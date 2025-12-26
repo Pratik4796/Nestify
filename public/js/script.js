@@ -1,22 +1,52 @@
-(() => {
-  "use strict";
+document.addEventListener("DOMContentLoaded", () => {
+  const toggleBtn = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const themeLabel = document.getElementById("themeLabel");
+  const htmlEl = document.documentElement;
+  const STORAGE_KEY = "wanderlust-theme";
 
-  // Fetch all the forms we want to apply custom Bootstrap validation styles to
-  const forms = document.querySelectorAll(".needs-validation");
+  const updateUI = (theme) => {
+    if (toggleBtn) {
+      if (theme === "dark") {
+        if (themeIcon) themeIcon.textContent = "☀️";
+        if (themeLabel) themeLabel.textContent = "Light";
+        toggleBtn.classList.replace(
+          "btn-outline-secondary",
+          "btn-outline-light"
+        );
+      } else {
+        if (themeIcon) themeIcon.textContent = "🌙";
+        if (themeLabel) themeLabel.textContent = "Dark";
+        toggleBtn.classList.replace(
+          "btn-outline-light",
+          "btn-outline-secondary"
+        );
+      }
+    }
+  };
 
-  // Loop over them and prevent submission
-  Array.from(forms).forEach((form) => {
-    form.addEventListener(
-      "submit",
-      (event) => {
-        if (!form.checkValidity()) {
-          event.preventDefault();
-          event.stopPropagation();
-        }
+  const setTheme = (theme) => {
+    htmlEl.setAttribute("data-theme", theme);
+    localStorage.setItem(STORAGE_KEY, theme);
+    updateUI(theme);
+  };
 
-        form.classList.add("was-validated");
-      },
-      false
-    );
-  });
-})();
+  const savedTheme = localStorage.getItem(STORAGE_KEY);
+  const systemPrefersDark = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+  ).matches;
+
+  if (savedTheme) {
+    setTheme(savedTheme);
+  } else {
+    setTheme(systemPrefersDark ? "dark" : "light");
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const currentTheme = htmlEl.getAttribute("data-theme");
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+      setTheme(newTheme);
+    });
+  }
+});

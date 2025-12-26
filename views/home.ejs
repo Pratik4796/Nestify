@@ -1,0 +1,142 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  /* Hero Section Styling */
+  .hero {
+    height: 60vh;
+    /* Image var thoda dark overlay takla mhanje text vachata yeil */
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+      url("/images/hero.jpg") center/cover no-repeat;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+    margin-top: 20px;
+    margin-bottom: 30px;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    .hero {
+      height: 50vh;
+    }
+  }
+
+  .browse-btn {
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: #fe424d;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-size: 1.2rem;
+    transition: 0.3s ease;
+    text-decoration: none;
+  }
+
+  .browse-btn:hover {
+    transform: scale(1.05);
+    background: #ff2a3a;
+    color: white;
+  }
+
+  /* Features Styling */
+  .features-icon {
+    color: #fe424d;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div class="container">
+  <div class="hero">
+    <div class="text-center">
+      <h1>Discover Your Next Getaway</h1>
+      <p class="lead text-white mb-4">
+        Unique stays, unforgettable experiences.
+      </p>
+      <a href="/listings" class="browse-btn">Explore Listings</a>
+    </div>
+  </div>
+</div>
+
+<section class="features py-4">
+  <div class="container">
+    <div class="row text-center g-3">
+      <div class="col-6 col-md-3">
+        <i class="fa-solid fa-shield-halved fa-2x features-icon"></i>
+        <p class="mb-0">Safe & Secure</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="fa-solid fa-tag fa-2x features-icon"></i>
+        <p class="mb-0">Best Prices</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="fa-solid fa-star fa-2x features-icon"></i>
+        <p class="mb-0">Top Rated Hosts</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="fa-solid fa-headset fa-2x features-icon"></i>
+        <p class="mb-0">24/7 Support</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="featured-listings py-4">
+  <div class="container">
+    <% if (featured && featured.length > 0) { %>
+    <h4 class="mb-3">Top picks for you</h4>
+    <div class="row g-3">
+      <% featured.forEach(item => { %>
+      <div class="col-md-4 col-sm-6">
+        <a
+          href="/listings/<%= item._id %>"
+          class="text-dark text-decoration-none"
+        >
+          <div class="card listing-card h-100">
+            <img
+              src="<%= (item.image && item.image.url) ? item.image.url : '/images/default-listing.jpg' %>"
+              class="card-img-top"
+              alt="<%= item.title %>"
+              style="height: 250px; object-fit: cover"
+            />
+            <div class="card-body">
+              <h6 class="card-title mb-1"><b><%= item.title %></b></h6>
+              <p class="card-text mb-1 text-muted small">
+                <%= item.location || 'Location' %>
+              </p>
+              <div
+                class="d-flex justify-content-between align-items-center mt-2"
+              >
+                <span class="price"
+                  >₹<%= item.price.toLocaleString("en-IN") %></span
+                >
+                <span class="badge bg-light text-dark border"
+                  >4.8 <i class="fa-solid fa-star text-warning"></i
+                ></span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <% }) %>
+    </div>
+    <% } else { %>
+    <div class="text-center mt-4">
+      <h5>Start your journey today!</h5>
+      <a href="/listings" class="btn btn-outline-dark btn-sm mt-2"
+        >View All Listings</a
+      >
+    </div>
+    <% } %>
+  </div>
+</section>
